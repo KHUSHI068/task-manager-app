@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"   // SQLite does NOT support enums
+  url      = "file:./dev.db"
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  status    String   @default("pending") // ❌ Use string instead of enum
+  createdAt DateTime @default(now())
+}
